@@ -33,9 +33,9 @@ const vectors = project.layers.filter(layer => layer.source.format === "geojson"
 assert.equal(vectors.length, 19);
 assert.equal(new Set(project.layers.map(layer => layer.id)).size, 25);
 assert.equal(new Set(vectors.map(layer => layer.source.url)).size, 19);
-for (const mobile of [false, true]) assert.deepEqual(plain(defaultLayerIds(project.layers, mobile)), ["basemap"]);
+for (const mobile of [false, true]) assert.deepEqual(plain(defaultLayerIds(project.layers, mobile)), ["basemap", "car-area-imovel"]);
 for (const layer of vectors) {
-  assert.equal(layer.defaultVisible, false);
+  assert.equal(layer.defaultVisible, layer.id === "car-area-imovel");
   assert.equal(layer.opacityControl, true);
   assert.equal(layer.source.autoZoom, false);
   assert.match(layer.source.url, /^https:\/\/pub-9630868323ee4961835f32e858d3c638\.r2\.dev\/raster\/vetores\/[^/]+\.geojson$/);

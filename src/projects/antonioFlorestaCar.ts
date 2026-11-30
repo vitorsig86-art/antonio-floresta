@@ -12,7 +12,7 @@ export const antonioFlorestaCarLayers: ProjectLayerConfig[] = [
     id: "car-area-imovel", name: "Área do Imóvel — CAR",
     description: "Área declarada no CAR; não constitui perímetro certificado pelo SIGEF.",
     kind: "property-boundary", group: "car", panelOrder: 1,
-    defaultVisible: false, opacityControl: true,
+    defaultVisible: true, opacityControl: true,
     source: {
       format: "geojson", url: `${baseUrl}/area_imovel_car.geojson`, autoZoom: false,
       credit: "Cadastro Ambiental Rural — arquivo fornecido, informação declaratória",
