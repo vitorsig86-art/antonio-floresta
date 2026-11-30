@@ -56,9 +56,14 @@ const rasters: ProjectLayerConfig[] = [
     },
   },
   {
-    id: "decli", name: "Mapa da Declividade — IBGE", kind: "slope", group: "raster", panelOrder: 2,
+    id: "decli", name: "Mapa da Declividade (%)", kind: "slope", group: "raster", panelOrder: 2,
     description: "Declividade com representação IBGE preservada nos tiles publicados em raster/decli.",
-    defaultVisible: false, opacityControl: true, legendMode: "embedded",
+    defaultVisible: false, opacityControl: true, legendMode: "external",
+    legend: {
+      type: "image", title: "Mapa da Declividade (%)",
+      imageUrl: "/legends/tabela_declividade.png",
+      imageAlt: "Escala de declividade em porcentagem, de 0% a 78%.",
+    },
     source: {
       format: "tms", url: `${R2}/raster/decli/{z}/{x}/{reverseY}.png`,
       credit: "Antonio Floresta · Cardeal Map", bounds: localRasterBounds,
