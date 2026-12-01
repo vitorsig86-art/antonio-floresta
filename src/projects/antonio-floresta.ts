@@ -6,13 +6,13 @@ import { antonioFlorestaCarLayers } from "./antonioFlorestaCar";
 // Valores reais do projeto antonio-floresta. template.ts guarda só exemplos genéricos
 // usados por npm run check: não coloque dados da propriedade nele.
 // Passo a passo: docs/NOVO-PROJETO.md (exemplo real comentado: projeto Cyro).
-const basemap: ProjectLayerConfig = { ...templateProject.layers[0], exclusiveGroup: "mapa-base" };
+const basemap: ProjectLayerConfig = { ...templateProject.layers[0], defaultVisible: false, exclusiveGroup: "mapa-base" };
 const googleBasemap: ProjectLayerConfig = {
   ...templateProject.layers[0],
   id: "basemap-google",
   name: "Google Satellite com rótulos",
   description: "Google Maps 2D Satellite com rótulos via Cesium ion",
-  defaultVisible: false,
+  defaultVisible: true,
   exclusiveGroup: "mapa-base",
   source: {
     format: "ion-world-imagery",
